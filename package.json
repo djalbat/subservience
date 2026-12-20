@@ -1,0 +1,35 @@
+{
+  "name": "subservience",
+  "author": "James Smith",
+  "version": "0.0.0",
+  "license": "MIT, Anti-996",
+  "homepage": "https://github.com/djalbat/subservience",
+  "description": "A lightweight HTTP server.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/djalbat/subservience"
+  },
+  "dependencies": {
+    "necessary": "^17.7.2"
+  },
+  "devDependencies": {
+    "@swc/core": "1.13.20",
+    "watchful-cli": "^1.7.102"
+  },
+  "scripts": {
+    "clean": "rm -rf ./lib",
+    "watchful": "watchful -m --transpiler=swc --source-directory=./src --lib-directory=./lib --pause=100",
+    "batch": "npm run watchful batch --",
+    "batch-debug": "npm run watchful batch -- --debug",
+    "incremental": "npm run watchful incremental --",
+    "incremental-debug": "npm run watchful incremental -- --debug",
+    "build": "npm run clean && npm run batch",
+    "build-debug": "npm run clean && npm run batch-debug",
+    "watch": "npm run clean && npm run batch && npm run incremental",
+    "watch-debug": "npm run clean && npm run batch-debug && npm run incremental-debug"
+  },
+  "files": [
+    "src",
+    "lib"
+  ]
+}
