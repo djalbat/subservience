@@ -8,9 +8,9 @@ import { headers, methods } from "necessary";
 
 import Middleware from "../middleware";
 
-import { ERROR } from "../constants";
 import { contentTypeFromFilePath } from "../utilities/contentType";
 import { requestedFilePathFromRequest } from "../utilities/request";
+import { ERROR, FINISH, ENOENT, ENOTDIR } from "../constants";
 
 const { GET_METHOD } = methods,
       { CONTENT_TYPE_HEADER } = headers;
@@ -36,13 +36,11 @@ export default class StaticRouter extends Middleware {
     return absoluteServedDirectoryPath;
   }
 
-  handle(request, response, callback) {
-    let error = null;
-
+  handle(request, response, abort, proceed, complete) {
     const { method } = request;
 
     if (method !== GET_METHOD) {
-      callback(error);
+      proceed();
 
       return;
     }
@@ -53,7 +51,7 @@ export default class StaticRouter extends Middleware {
           filePathStartsWithAbsoluteServedDirectoryPath = filePath.startsWith(absoluteServedDirectoryPath);
 
     if (!filePathStartsWithAbsoluteServedDirectoryPath) {
-      callback(error);
+      proceed();
 
       return;
     }
@@ -63,7 +61,7 @@ export default class StaticRouter extends Middleware {
         const file = stats.isFile();
 
         if (!file) {
-          callback(error);
+          proceed();
 
           return;
         }
@@ -76,14 +74,22 @@ export default class StaticRouter extends Middleware {
 
         const stream = createReadStream(filePath);
 
-        stream.on(ERROR, (error) => {
-          callback(error);
+        stream.on(ERROR, () => {
+          response.end();
+        });
+
+        response.once(FINISH, () => {
+          complete();
         });
 
         stream.pipe(response);
       })
-      .catch(() => {
-        callback(error);
+      .catch((error) => {
+        const { code } = error;
+
+        ((code === ENOENT) || (code === ENOTDIR)) ?
+          proceed() :
+            abort();
       });
   }
 }

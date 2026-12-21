@@ -42,26 +42,45 @@ export default class Router {
     this.middlewares.push(middleware);
   }
 
-  handle(request, response, callback) {
-    let error = null;
+  handle(request, response, abort, proceed, complete) {
+    let aborted = false,
+        completed = false;
 
     forEach(
       this.middlewares,
       (middleware, next, done) => {
-        middleware.handle(request, response, (middlewareError) => {
-          if (middlewareError) {
-            error = middlewareError;  ///
+        middleware.handle(
+          request,
+          response,
+          () => {
+            aborted = true;
 
             done();
+          },
+          () => {
+            next();
+          },
+          () => {
+            completed = true;
 
-            return;
+            done();
           }
-
-          next();
-        });
+        );
       },
       () => {
-        callback(error);
+        if (aborted) {
+          abort();
+
+          return;
+        }
+
+        if (completed) {
+          complete();
+
+          return;
+        }
+
+        proceed();
       }
     );
   }

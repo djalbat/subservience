@@ -47,18 +47,30 @@ export default class App {
       pathname
     });
 
-    this.router.handle(request, response, next);
+    this.router.handle(request, response, abort, proceed, complete);
 
-    function next(error) {
-      const statusCode = error ?
-                           INTERNAL_SERVER_ERROR_500_STATUS_CODE :
-                             NOT_FOUND_404_STATUS_CODE;
+    function abort() {
+      const statusCode = INTERNAL_SERVER_ERROR_500_STATUS_CODE;
 
       Object.assign(response, {
         statusCode
       });
 
       response.end();
+    }
+
+    function proceed() {
+      const statusCode = NOT_FOUND_404_STATUS_CODE;
+
+      Object.assign(response, {
+        statusCode
+      });
+
+      response.end();
+    }
+
+    function complete() {
+      ///
     }
   }
 }

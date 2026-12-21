@@ -13,8 +13,8 @@ export default class HandlerMiddleware extends Middleware {
     return this.handler;
   }
 
-  handle(request, response, callback) {
-    this.handler(request, response, callback);
+  handle(request, response, abort, proceed, complete) {
+    this.handler(request, response, abort, proceed, complete);
   }
 
   static fromHandler(handler) {
