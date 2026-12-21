@@ -1,7 +1,7 @@
 {
   "name": "subservience",
   "author": "James Smith",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "license": "MIT, Anti-996",
   "homepage": "https://github.com/djalbat/subservience",
   "description": "A lightweight HTTP server.",
@@ -10,7 +10,7 @@
     "url": "https://github.com/djalbat/subservience"
   },
   "dependencies": {
-    "necessary": "^17.7.2"
+    "necessary": "^17.7.3"
   },
   "devDependencies": {
     "@swc/core": "1.13.20",

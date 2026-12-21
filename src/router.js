@@ -1,13 +1,14 @@
 "use strict";
 
-import { methods } from "necessary";
+import { methods, asynchronousUtilities } from "necessary";
 
 import Route from "./route";
 import HandlerMiddleware from "./middleware/handler";
 
 import { FUNCTION } from "./constants";
 
-const { GET_METHOD } = methods;
+const { forEach } = asynchronousUtilities,
+      { GET_METHOD } = methods;
 
 export default class Router {
   constructor(middlewares = []) {
@@ -39,5 +40,29 @@ export default class Router {
     }
 
     this.middlewares.push(middleware);
+  }
+
+  handle(request, response, callback) {
+    let error = null;
+
+    forEach(
+      this.middlewares,
+      (middleware, next, done) => {
+        middleware.handle(request, response, (middlewareError) => {
+          if (middlewareError) {
+            error = middlewareError;  ///
+
+            done();
+
+            return;
+          }
+
+          next();
+        });
+      },
+      () => {
+        callback(error);
+      }
+    );
   }
 }

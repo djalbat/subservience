@@ -1,7 +1,9 @@
 "use strict";
 
 export default class Middleware {
-  handle(request, response, next) {
-    next();
+  handle(request, response, callbcak) {
+    const error = null;
+
+    callbcak(error);
   }
  }
