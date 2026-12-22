@@ -2,7 +2,7 @@
 
 import Middleware from "./middleware";
 
-import { CONTINUATION_HANDLER_LENGTH } from "./constants";
+import { handle } from "./utilities/handler";
 
 export default class Route extends Middleware {
   constructor(path, method, handler, urlPattern) {
@@ -64,21 +64,7 @@ export default class Route extends Middleware {
       return;
     }
 
-    const length = this.handler.length;
-
-    if (length === CONTINUATION_HANDLER_LENGTH) {
-      this.handler(request, response, (error) => {
-        error ?
-          abort() :
-            proceed();
-      });
-
-      return;
-    }
-
-    this.handler(request, response);
-
-    complete();
+    handle(this.handler, request, response, abort, proceed, complete);
   }
 
   static fromMethodPathAndHandler(method, path, handler) {

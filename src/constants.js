@@ -1,5 +1,8 @@
 "use strict";
 
+export const END = "end";
+export const DATA = "data";
+export const UTF8 = "utf8";
 export const ERROR = "error";
 export const FINISH = "finish";
 export const ENOENT = "ENOENT";
@@ -8,4 +11,5 @@ export const FUNCTION = "function";
 export const INDEX_HTML = "/index.html";
 export const HTTP_PROTOCOL = "http";
 export const HTTPS_PROTOCOL = "https";
+export const MAXIMUM_CONTENT_LENGTH = 1024 * 1024;
 export const CONTINUATION_HANDLER_LENGTH = 3;

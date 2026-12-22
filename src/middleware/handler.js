@@ -2,6 +2,8 @@
 
 import Middleware from "../middleware";
 
+import { handle } from "../utilities/handler";
+
 export default class HandlerMiddleware extends Middleware {
   constructor(handler) {
     super();
@@ -14,7 +16,7 @@ export default class HandlerMiddleware extends Middleware {
   }
 
   handle(request, response, abort, proceed, complete) {
-    this.handler(request, response, abort, proceed, complete);
+    handle(this.handler, request, response, abort, proceed, complete);
   }
 
   static fromHandler(handler) {
