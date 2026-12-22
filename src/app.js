@@ -35,6 +35,8 @@ export default class App {
     this.server = createServer(handle);
 
     this.server.listen(port);
+
+    return this.server;
   }
 
   handle(request, response) {

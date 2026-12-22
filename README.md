@@ -6,18 +6,7 @@ Subservience is inspired by Express and is more or less compatible, albeit with 
 
 * It uses Node's native [URLPattern](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern) class and therefore requires at least Node@24.
 * The shape and functionality of both route and middleware handlers is more restrictive, see below.
-* Imports are standardised. No more shims and assignments, Subservience simply exports the requisite classes:
-
-```
-"use strict";
-
-export { default as App } from "./app";
-export { default as Route } from "./route";
-export { default as Router } from "./router";
-export { default as Middleware } from "./middleware";
-export { default as StaticRouter } from "./router/static";
-export { default as JSONBodyParser } from "./bodyParser/json";
-```
+* Imports are standardised. No more shims and assignments, Subservience simply exports the requisite classes.
 
 Subservience also natively supports functionality such as parsing JSON bodies. 
 You do not have to import other packages.
