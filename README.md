@@ -21,6 +21,7 @@ export { default as JSONBodyParser } from "./bodyParser/json";
 
 Subservience also natively supports functionality such as parsing JSON bodies. 
 You do not have to import other packages.
+One difference is that the JSON is assigned to the request object by way of a `json` property rather than Express' `body` property.
 In fact Subservience's production dependencies number just one. 
 
 ## Installation
@@ -58,7 +59,7 @@ app.listen(8888);
 
 The same for the static router.
 
-Routes and middleware follow a similar pattern...
+Routes and middleware follow a similar pattern:
 
 ```
 "use strict";
@@ -115,7 +116,7 @@ function (request, response) {
 Note that the headers are set and the `end()` method called in the event of the wrong method.
 Such handlers can also safely throw exceptions.
 
-1. A continuation style pattern:
+2. A continuation style pattern:
 
 ```
 function (request, response, next) {
@@ -164,7 +165,7 @@ async function (request, response) {
 };
 ```
 
-Subservicence has no problem with handling asynchronous handler functions.
+There is no problem with handling asynchronous handler functions.
 Again, exceptions can be thrown.
 
 It is worth repeating that, unlike genuine middleware, handler functions must handle the request, they cannot signal that they want to abrogate this responsibility.
