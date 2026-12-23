@@ -12,32 +12,29 @@ import { queryFromURL, pathnameFromURL } from "./utilities/url";
 const { NOT_FOUND_404_STATUS_CODE, INTERNAL_SERVER_ERROR_500_STATUS_CODE } = statusCodes;
 
 export default class App {
-  constructor(router = new Router(), server = null) {
-    this.router = router;
-    this.server = server;
-  }
+  constructor(router = new Router()) {
+    this.server = createServer((request, response) => {
+      this.handle(request, response);
+    });
 
-  getRouter() {
-    return this.router;
+    this.router = router;
   }
 
   getServer() {
     return this.server;
   }
 
+  getRouter() {
+    return this.router;
+  }
+
   get(path, handler) { this.router.get(path, handler); }
 
   use(middlewareOrHandler) { this.router.use(middlewareOrHandler); }
 
-  listen(port) {
-    const handle = this.handle.bind(this);
+  on(event, eventHandler) { this.server.on(event, eventHandler); }
 
-    this.server = createServer(handle);
-
-    this.server.listen(port);
-
-    return this.server;
-  }
+  listen(port, callback) { this.server.listen(port, callback); }
 
   handle(request, response) {
     const url = urlFromRequest(request),
@@ -49,30 +46,30 @@ export default class App {
       pathname
     });
 
-    this.router.handle(request, response, abort, proceed, complete);
+    this.router.handle(
+      request,
+      response,
+      () => {
+        const statusCode = INTERNAL_SERVER_ERROR_500_STATUS_CODE;
 
-    function abort() {
-      const statusCode = INTERNAL_SERVER_ERROR_500_STATUS_CODE;
+        Object.assign(response, {
+          statusCode
+        });
 
-      Object.assign(response, {
-        statusCode
-      });
+        response.end();
+      },
+      () => {
+        const statusCode = NOT_FOUND_404_STATUS_CODE;
 
-      response.end();
-    }
+        Object.assign(response, {
+          statusCode
+        });
 
-    function proceed() {
-      const statusCode = NOT_FOUND_404_STATUS_CODE;
-
-      Object.assign(response, {
-        statusCode
-      });
-
-      response.end();
-    }
-
-    function complete() {
-      ///
-    }
+        response.end();
+      },
+      () => {
+        ///
+      }
+    );
   }
 }
