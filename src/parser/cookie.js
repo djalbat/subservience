@@ -1,0 +1,44 @@
+"use strict";
+
+import Middleware from "../middleware";
+
+import { SEMI_COLON, EQUALS_SIGN } from "../constants";
+
+export default class CookieParser extends Middleware {
+  handle(request, response, abort, proceed, complete) {
+    const { headers } = request,
+          { cookie: cookieHeader = null } = headers,
+          cookies = {};
+
+    if (cookieHeader !== null) {
+      const cookieStrings = cookieHeader.split(SEMI_COLON);
+
+      for (const cookieString of cookieStrings) {
+        const index = cookieString.indexOf(EQUALS_SIGN);
+
+        if (index === -1) {
+          continue;
+        }
+
+        const name = cookieString.slice(0, index).trim(),
+              encodedValue = cookieString.slice(index + 1).trim();
+
+        let value;
+
+        try {
+          value = decodeURIComponent(encodedValue);
+        } catch (error) {
+          value = encodedValue; ///
+        }
+
+        cookies[name] = value;
+      }
+    }
+
+    Object.assign(request, {
+      cookies
+    });
+
+    proceed();
+  }
+}

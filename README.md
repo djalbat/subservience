@@ -159,6 +159,9 @@ Again, exceptions can be thrown.
 
 It is worth repeating that, unlike genuine middleware, handler functions must handle the request, they cannot signal that they want to abrogate this responsibility.
 
+The other thing worth noting is that you generally should not use the continuation style pattern as there is no need to halt the continatuion until the response is ended.
+The pattern is suggested only for those who expect to see the familiar `next()` argument and although strictly speaking it is not an anti-pattren, nonetheless it gains you nothing.
+
 ## Contact
 
 * james.smith@djalbat.com
