@@ -8,7 +8,7 @@ import HandlerMiddleware from "./middleware/handler";
 import { FUNCTION } from "./constants";
 
 const { forEach } = asynchronousUtilities,
-      { GET_METHOD } = methods;
+      { GET_METHOD, POST_METHOD } = methods;
 
 export default class Router {
   constructor(middlewares = []) {
@@ -21,6 +21,14 @@ export default class Router {
 
   get(path, handler) {
     const method = GET_METHOD,  ///
+          route = Route.fromMethodPathAndHandler(method, path, handler),
+          middleware = route; ///
+
+    this.use(middleware);
+  }
+
+  post(path, handler) {
+    const method = POST_METHOD,  ///
           route = Route.fromMethodPathAndHandler(method, path, handler),
           middleware = route; ///
 

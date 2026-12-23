@@ -32,7 +32,7 @@ export default class App {
 
   use(middlewareOrHandler) { this.router.use(middlewareOrHandler); }
 
-  on(event, eventHandler) { this.server.on(event, eventHandler); }
+  on(eventName, eventHandler) { this.server.on(eventName, eventHandler); }
 
   listen(port, callback) { this.server.listen(port, callback); }
 
