@@ -12,6 +12,14 @@ const { CONTENT_TYPE_HEADER } = headers,
 
 export default class JSONBodyParser extends Middleware {
   handle(request, response, abort, proceed, complete) {
+    const { json } = request;
+
+    if (json !== undefined) {
+      proceed();
+
+      return;
+    }
+
     const { headers } = request,
           contentType = headers[CONTENT_TYPE_HEADER] || null;
 

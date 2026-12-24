@@ -14,6 +14,14 @@ const { CONTENT_TYPE_HEADER } = headers,
 
 export default class URLEncodedBodyParser extends Middleware {
   handle(request, response, abort, proceed, complete) {
+    const { form } = request;
+
+    if (form !== undefined) {
+      proceed();
+
+      return;
+    }
+
     const { headers } = request,
           contentType = headers[CONTENT_TYPE_HEADER] || null;
 

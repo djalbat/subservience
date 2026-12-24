@@ -6,12 +6,24 @@ import { SEMI_COLON, EQUALS_SIGN } from "../constants";
 
 export default class CookieParser extends Middleware {
   handle(request, response, abort, proceed, complete) {
-    const { headers } = request,
-          { cookie: cookieHeader = null } = headers,
-          cookies = {};
+    let cookies;
 
-    if (cookieHeader !== null) {
-      const cookieStrings = cookieHeader.split(SEMI_COLON);
+    ({ cookies } = request);
+
+    if (cookies !== undefined) {
+      proceed();
+
+      return;
+    }
+
+    const { headers } = request,
+          { cookie } = headers;
+
+    cookies = {};
+
+    if (cookie !== undefined) {
+      const cookieHeader = cookie,  ///
+            cookieStrings = cookieHeader.split(SEMI_COLON);
 
       for (const cookieString of cookieStrings) {
         const index = cookieString.indexOf(EQUALS_SIGN);
