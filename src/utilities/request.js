@@ -4,7 +4,7 @@ import { characters } from "necessary";
 
 import { contentFromReadable } from "../utilities/readable";
 
-import { INDEX_HTML, HTTP_PROTOCOL, HTTPS_PROTOCOL } from "../constants"
+import { INDEX_HTML, HTTP_PROTOCOL, HTTPS_PROTOCOL, DEFAULT_MAXIMUM_CONTENT_LENGTH } from "../constants"
 
 const { FORWARD_SLASH_CHARACTER } = characters;
 
@@ -26,9 +26,10 @@ export function urlFromRequest(request) {
 }
 
 export function contentFromRequest(request, callback) {
-  const readable = request; ///
+  const readable = request, ///
+        maximumContentLength = DEFAULT_MAXIMUM_CONTENT_LENGTH;
 
-  contentFromReadable(readable, callback);
+  contentFromReadable(readable, maximumContentLength, callback);
 }
 
 export function requestedFilePathFromRequest(request) {

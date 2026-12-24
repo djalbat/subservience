@@ -2,9 +2,9 @@
 
 import { Buffer } from "buffer";
 
-import { END, DATA, ERROR, MAXIMUM_CONTENT_LENGTH } from "../constants"
+import { END, DATA, ERROR } from "../constants"
 
-export function contentFromReadable(readable, callback) {
+export function contentFromReadable(readable, maximumContentLength, callback) {
   let content = Buffer.from([]);  ///
 
   readable.on(ERROR, () => {
@@ -21,7 +21,7 @@ export function contentFromReadable(readable, callback) {
 
       const contentLength = content.length;
 
-      if (contentLength > MAXIMUM_CONTENT_LENGTH) {
+      if (contentLength > maximumContentLength) {
         content = null;
 
         callback(content);
@@ -35,3 +35,7 @@ export function contentFromReadable(readable, callback) {
     }
   });
 }
+
+export default {
+  contentFromReadable
+};

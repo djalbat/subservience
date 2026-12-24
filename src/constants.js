@@ -13,5 +13,5 @@ export const SEMI_COLON = ";";
 export const EQUALS_SIGN = "=";
 export const HTTP_PROTOCOL = "http";
 export const HTTPS_PROTOCOL = "https";
-export const MAXIMUM_CONTENT_LENGTH = 1024 * 1024;
 export const CONTINUATION_HANDLER_LENGTH = 3;
+export const DEFAULT_MAXIMUM_CONTENT_LENGTH = 1024 * 1024;

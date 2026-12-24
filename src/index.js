@@ -12,3 +12,4 @@ export { default as URLEncodedBodyParser } from "./parser/urlEncoded";
 
 export { default as requestUtilities } from "./utilities/request";
 export { default as responseUtilities } from "./utilities/response";
+export { default as readableUtilities } from "./utilities/readable";
