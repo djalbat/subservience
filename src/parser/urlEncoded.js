@@ -2,20 +2,30 @@
 
 import { parse } from "node:querystring";
 
-import { methods } from "necessary";
+import { headers, contentTypes } from "necessary";
 
 import Middleware from "../middleware";
 
 import { UTF8 } from "../constants";
 import { contentFromRequest } from "../utilities/request";
 
-const { POST_METHOD } = methods;
+const { CONTENT_TYPE_HEADER } = headers,
+      { APPLICATION_X_WWW_FORM_ENCODED_CONTENT_TYPE } = contentTypes;
 
 export default class URLEncodedBodyParser extends Middleware {
   handle(request, response, abort, proceed, complete) {
-    const { method } = request;
+    const { headers } = request,
+          contentType = headers[CONTENT_TYPE_HEADER] || null;
 
-    if (method !== POST_METHOD) {
+    if (contentType === null) {
+      proceed();
+
+      return;
+    }
+
+    const contentTypeStartsWithApplicationXWWWFormEncodedContentType = contentType.startsWith(APPLICATION_X_WWW_FORM_ENCODED_CONTENT_TYPE);
+
+    if (!contentTypeStartsWithApplicationXWWWFormEncodedContentType) {
       proceed();
 
       return;

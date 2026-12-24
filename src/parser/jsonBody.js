@@ -1,19 +1,29 @@
 "use strict";
 
-import { methods } from "necessary";
+import { headers, contentTypes } from "necessary";
 
 import Middleware from "../middleware";
 
 import { UTF8 } from "../constants";
 import { contentFromRequest } from "../utilities/request";
 
-const { POST_METHOD } = methods;
+const { CONTENT_TYPE_HEADER } = headers,
+      { APPLICATION_JSON_CONTENT_TYPE } = contentTypes;
 
 export default class JSONBodyParser extends Middleware {
   handle(request, response, abort, proceed, complete) {
-    const { method } = request;
+    const { headers } = request,
+          contentType = headers[CONTENT_TYPE_HEADER] || null;
 
-    if (method !== POST_METHOD) {
+    if (contentType === null) {
+      proceed();
+
+      return;
+    }
+
+    const contentTypeStartsWithApplicationJSONContentType = contentType.startsWith(APPLICATION_JSON_CONTENT_TYPE);
+
+    if (!contentTypeStartsWithApplicationJSONContentType) {
       proceed();
 
       return;
