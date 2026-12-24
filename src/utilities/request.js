@@ -1,9 +1,10 @@
 "use strict";
 
-import { Buffer } from "buffer";
 import { characters } from "necessary";
 
-import { END, DATA, ERROR, INDEX_HTML, HTTP_PROTOCOL, HTTPS_PROTOCOL, MAXIMUM_CONTENT_LENGTH } from "../constants"
+import { contentFromReadable } from "../utilities/readable";
+
+import { INDEX_HTML, HTTP_PROTOCOL, HTTPS_PROTOCOL } from "../constants"
 
 const { FORWARD_SLASH_CHARACTER } = characters;
 
@@ -25,35 +26,9 @@ export function urlFromRequest(request) {
 }
 
 export function contentFromRequest(request, callback) {
-  let content = Buffer.from([]);  ///
+  const readable = request; ///
 
-  request.on(ERROR, () => {
-    if (content !== null) {
-      content = null;
-
-      callback(content);
-    }
-  });
-
-  request.on(DATA, (data) => {
-    if (content !== null) {
-      content = Buffer.concat([ content, data ]); ///
-
-      const contentLength = content.length;
-
-      if (contentLength > MAXIMUM_CONTENT_LENGTH) {
-        content = null;
-
-        callback(content);
-      }
-    }
-  });
-
-  request.on(END, () => {
-    if (content !== null) {
-      callback(content);
-    }
-  });
+  contentFromReadable(readable, callback);
 }
 
 export function requestedFilePathFromRequest(request) {

@@ -11,3 +11,4 @@ export { default as JSONBodyParser } from "./parser/jsonBody";
 export { default as URLEncodedBodyParser } from "./parser/urlEncoded";
 
 export { default as requestUtilities } from "./utilities/request";
+export { default as responseUtilities } from "./utilities/response";
