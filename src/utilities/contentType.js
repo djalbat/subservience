@@ -14,7 +14,7 @@ const { IMAGE_PNG_CONTENT_TYPE,
         TEXT_JAVASCRIPT_CONTENT_TYPE,
         APPLICATION_JSON_CONTENT_TYPE } = contentTypes
 
-const contentTypes = {
+const contentTypeMap = {
   ".txt": TEXT_PLAIN_CONTENT_TYPE,
   ".html": TEXT_HTML_CONTENT_TYPE,
   ".js": TEXT_JAVASCRIPT_CONTENT_TYPE,
@@ -29,7 +29,7 @@ const contentTypes = {
 
 export function contentTypeFromFilePath(filePath) {
   const extension = extname(filePath).toLowerCase(),
-        contentType = contentTypes[extension] || null;
+        contentType = contentTypeMap[extension] || null;
 
   return contentType;
 }
