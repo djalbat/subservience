@@ -36,6 +36,14 @@ export default class JSONBodyParser extends Middleware {
         return;
       }
 
+      const contentLength = content.length;
+
+      if (contentLength === 0) {
+        proceed();
+
+        return;
+      }
+
       const contentString = content.toString(UTF8);
 
       try {
