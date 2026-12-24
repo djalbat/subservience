@@ -19,28 +19,45 @@ export default class Router {
     return this.middlewares;
   }
 
-  get(path, handler) {
-    const method = GET_METHOD,  ///
-          route = Route.fromMethodPathAndHandler(method, path, handler),
-          middleware = route; ///
+  get(pathOrPaths, handler) {
+    const method = GET_METHOD;
 
-    this.use(middleware);
+    this.add(method, pathOrPaths, handler);
   }
 
-  post(path, handler) {
-    const method = POST_METHOD,  ///
-      route = Route.fromMethodPathAndHandler(method, path, handler),
-      middleware = route; ///
+  post(pathOrPaths, handler) {
+    const method = POST_METHOD;
 
-    this.use(middleware);
+    this.add(method, pathOrPaths, handler);
   }
 
-  delete(path, handler) {
-    const method = DELETE_METHOD,  ///
-          route = Route.fromMethodPathAndHandler(method, path, handler),
-          middleware = route; ///
+  delete(pathOrPaths, handler) {
+    const method = DELETE_METHOD;
 
-    this.use(middleware);
+    this.add(method, pathOrPaths, handler);
+  }
+
+  add(method, pathOrPaths, handler) {
+    const pathOrPathsArray = Array.isArray(pathOrPaths);
+
+    let paths;
+
+    if (pathOrPathsArray) {
+      paths = pathOrPaths;  ///
+    } else {
+      const path = pathOrPaths; ///
+
+      paths = [
+        path
+      ];
+    }
+
+    paths.forEach((path) => {
+      const route = Route.fromMethodPathAndHandler(method, path, handler),
+            middleware = route; ///
+
+      this.use(middleware);
+    });
   }
 
   use(middlewareOrHandler) {
