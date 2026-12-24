@@ -69,3 +69,9 @@ export function requestedFilePathFromRequest(request) {
 
   return requestedFilePath;
 }
+
+export default {
+  urlFromRequest,
+  contentFromRequest,
+  requestedFilePathFromRequest
+};

@@ -9,3 +9,5 @@ export { default as StaticRouter } from "./router/static";
 export { default as CookieParser } from "./parser/cookie";
 export { default as JSONBodyParser } from "./parser/jsonBody";
 export { default as URLEncodedBodyParser } from "./parser/urlEncoded";
+
+export { default as requestUtilities } from "./utilities/request";
