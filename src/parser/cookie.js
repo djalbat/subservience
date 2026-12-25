@@ -6,7 +6,9 @@ import { SEMI_COLON, EQUALS_SIGN } from "../constants";
 
 export default class CookieParser extends Middleware {
   handle(request, response, abort, proceed, complete) {
-    const { cookies } = request;
+    let cookies;
+
+    ({ cookies } = request);
 
     if (cookies !== undefined) {
       proceed();
@@ -14,12 +16,13 @@ export default class CookieParser extends Middleware {
       return;
     }
 
+    cookies = {};
+
     const { headers } = request,
           { cookie } = headers;
 
     if (cookie !== undefined) {
-      const cookies = {},
-            cookieHeader = cookie,  ///
+      const cookieHeader = cookie,  ///
             cookieStrings = cookieHeader.split(SEMI_COLON);
 
       for (const cookieString of cookieStrings) {
@@ -42,11 +45,11 @@ export default class CookieParser extends Middleware {
 
         cookies[name] = value;
       }
-
-      Object.assign(request, {
-        cookies
-      });
     }
+
+    Object.assign(request, {
+      cookies
+    });
 
     proceed();
   }
