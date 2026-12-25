@@ -66,11 +66,7 @@ export default class StaticRouter extends Middleware {
           return;
         }
 
-        const contentType = contentTypeFromFilePath(filePath);
-
-        if (contentType !== null) {
-          response.setHeader(CONTENT_TYPE_HEADER, contentType);
-        }
+        this.setHeaders(response, filePath);
 
         const stream = createReadStream(filePath);
 
@@ -91,5 +87,13 @@ export default class StaticRouter extends Middleware {
           proceed() :
             abort();
       });
+  }
+
+  setHeaders(response, filePath) {
+    const contentType = contentTypeFromFilePath(filePath);
+
+    if (contentType !== null) {
+      response.setHeader(CONTENT_TYPE_HEADER, contentType);
+    }
   }
 }
