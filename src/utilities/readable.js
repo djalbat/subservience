@@ -25,6 +25,8 @@ export function contentFromReadable(readable, maximumContentLength, callback) {
         content = null;
 
         callback(content);
+
+        readable.destroy();
       }
     }
   });
