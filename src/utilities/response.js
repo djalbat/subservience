@@ -2,13 +2,10 @@
 
 import { contentFromReadable } from "../utilities/readable";
 
-import { DEFAULT_MAXIMUM_CONTENT_LENGTH } from "../constants";
-
 export function contentFromResponse(response, callback) {
-  const readable = response, ///
-        maximumContentLength = DEFAULT_MAXIMUM_CONTENT_LENGTH;
+  const readable = response;
 
-  contentFromReadable(readable, maximumContentLength, callback);
+  contentFromReadable(readable, callback);
 }
 
 export default {

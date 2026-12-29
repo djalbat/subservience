@@ -5,6 +5,12 @@ import { Buffer } from "buffer";
 import { END, DATA, ERROR } from "../constants"
 
 export function contentFromReadable(readable, maximumContentLength, callback) {
+  if (callback === undefined) {
+    callback = maximumContentLength;  ///
+
+    maximumContentLength = null;
+  }
+
   let content = Buffer.from([]);  ///
 
   readable.on(ERROR, () => {
@@ -19,14 +25,16 @@ export function contentFromReadable(readable, maximumContentLength, callback) {
     if (content !== null) {
       content = Buffer.concat([ content, data ]); ///
 
-      const contentLength = content.length;
+      if (maximumContentLength !== null) {
+        const contentLength = content.length;
 
-      if (contentLength > maximumContentLength) {
-        content = null;
+        if (contentLength > maximumContentLength) {
+          content = null;
 
-        callback(content);
+          callback(content);
 
-        readable.destroy();
+          readable.destroy();
+        }
       }
     }
   });
