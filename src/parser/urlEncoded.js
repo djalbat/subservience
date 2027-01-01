@@ -2,14 +2,14 @@
 
 import { parse } from "node:querystring";
 
-import { headers, contentTypes } from "necessary";
+import { headers, contentTypes, requestUtilities } from "necessary";
 
 import Middleware from "../middleware";
 
 import { UTF8 } from "../constants";
-import { contentFromRequest } from "../utilities/request";
 
-const { CONTENT_TYPE_HEADER } = headers,
+const { contentFromRequest } = requestUtilities,
+      { CONTENT_TYPE_HEADER } = headers,
       { APPLICATION_X_WWW_FORM_ENCODED_CONTENT_TYPE } = contentTypes;
 
 export default class URLEncodedBodyParser extends Middleware {

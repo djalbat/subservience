@@ -1,13 +1,11 @@
 "use strict";
 
-import { headers, contentTypes } from "necessary";
+import { headers, contentTypes, requestUtilities } from "necessary";
 
 import Middleware from "../middleware";
 
-import { UTF8 } from "../constants";
-import { contentFromRequest } from "../utilities/request";
-
-const { CONTENT_TYPE_HEADER } = headers,
+const { contentFromRequest } = requestUtilities,
+      { CONTENT_TYPE_HEADER } = headers,
       { APPLICATION_JSON_CONTENT_TYPE } = contentTypes;
 
 export default class JSONBodyParser extends Middleware {
@@ -52,10 +50,8 @@ export default class JSONBodyParser extends Middleware {
         return;
       }
 
-      const contentString = content.toString(UTF8);
-
       try {
-        const json  = JSON.parse(contentString);
+        const json  = JSON.parse(content);  ///
 
         Object.assign(request, {
           json

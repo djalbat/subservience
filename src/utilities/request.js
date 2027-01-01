@@ -2,8 +2,6 @@
 
 import { characters } from "necessary";
 
-import { contentFromReadable } from "../utilities/readable";
-
 import { INDEX_HTML, HTTP_PROTOCOL, HTTPS_PROTOCOL } from "../constants"
 
 const { FORWARD_SLASH_CHARACTER } = characters;
@@ -25,12 +23,6 @@ export function urlFromRequest(request) {
   return url;
 }
 
-export function contentFromRequest(request, callback) {
-  const readable = request; ///
-
-  contentFromReadable(readable, callback);
-}
-
 export function requestedFilePathFromRequest(request) {
   let pathname;
 
@@ -44,9 +36,3 @@ export function requestedFilePathFromRequest(request) {
 
   return requestedFilePath;
 }
-
-export default {
-  urlFromRequest,
-  contentFromRequest,
-  requestedFilePathFromRequest
-};
